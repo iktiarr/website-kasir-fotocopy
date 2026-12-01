@@ -793,7 +793,6 @@
   var k = sesi && D.kasir.find(function (x) { return x.id === sesi; });
   if (k) masuk(k); else if (/[?&]demo\b/.test(location.search)) { masuk(D.kasir[0]); [[0, 0, 24], [4, 0, 6], [7, 3, 1]].forEach(function (x) { var p = D.produk[x[0]]; if (p) { tambahKeKeranjang(p, p.varian[x[1]]); keranjang[keranjang.length - 1].qty = x[2]; } }); renderPOS(); } else tampilMasuk();
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 
   // untuk pengujian
   window.__kasir = { hitung: hitung, ringkasan: ringkasan, parseCSV: parseCSV, imporProdukCSV: imporProdukCSV, data: function () { return D; }, tema: terapkanTema, keranjang: function () { return keranjang; }, tambah: tambahKeKeranjang, hitungLembar: hitungLembar, hitungCepat: hitungCepat, selesaikan: selesaikan };
